@@ -1,0 +1,5 @@
+# development environment
+/workspace/.venv/
+
+# personal settings of Claude Code
+/.claude/settings.local.json
