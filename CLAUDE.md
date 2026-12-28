@@ -22,25 +22,26 @@ Read and follow the `CLAUDE.md` of a repository, if any, before working in it.
 1. Create an issue in the requested repository. Switch the repository to its latest `main` (`git switch main && git pull`), because a submodule may not be on any branch, and create a topic branch from it.
 2. If the change needs changes in lower repositories, create an issue and a topic branch in each of them, and link the issues. Do not work around a missing feature of a lower repository in an upper one.
 3. Implement the changes from the lowest repository to the highest. If an upper repository needs the new version of a lower one, update the version of the lower one and the lower bound in the upper one.
-4. In the development environment, run the tests and type checks of every changed repository and every repository that depends on it. Find the latter by `uv tree --invert --package <name>` in `workspace/`. The commands to run are in `.github/workflows` of each repository.
+4. In the development environment, run all checks of every changed repository and every repository that depends on it. Find the latter by `uv tree --invert --package <name>` in `workspace/`. The checks are the commands in `.github/workflows/tests.yaml` of each repository.
 5. If a check fails, fix it in the repository that causes it, and repeat step 4.
 
 - Lower repositories are also used on their own. Keep their API general, and put what is specific to an upper repository in the upper one.
 - Test a change in the repository where it is made, not only through the repositories that depend on it.
+- Keep the development environment (e.g., tools, supported Python versions, workflows, dev container, and rules in `CLAUDE.md`) the same in all repositories unless there is a reason to differ. When changing it in one repository, tell the user which others need the same change.
 - Passing the checks here does not prove that a change is safe for other users. Report any change in the public API or behavior of a lower repository to the user before releasing it.
 
 ## Releasing
 
 Start only after all checks of step 4 pass. Release one repository at a time, from the lowest to the highest:
 
-1. If a lower repository was released, set the lower bound in `pyproject.toml` to the released version, and run `uv lock --upgrade-package <name>`. If it fails because the version is not found, wait until it is available on PyPI. Do not avoid this by using a local path or a Git URL.
+1. If a lower repository was released, run `uv lock --upgrade-package <name>` to test the new version in CI. Raise the lower bound in `pyproject.toml` only if the repository needs the new version. If it fails because the version is not found, wait until it is available on PyPI. Do not avoid this by using a local path or a Git URL.
 2. Run the checks in the released environment.
 3. Push the branch and create a pull request.
 4. Merge it only after all checks pass and the user approves it.
-5. Release it only after the checks on the default branch pass and the user approves it.
+5. Release it only after the checks on the default branch pass and the user approves it. Skip the release if the package itself is unchanged (e.g., only workflows or documents for development are changed).
 6. Confirm that the new version is available on PyPI, and go to the next repository.
 
-Approval for one repository does not apply to the others.
+Approval for one repository does not apply to the others, unless the user approves them together.
 
 ## Commits and pull requests
 
