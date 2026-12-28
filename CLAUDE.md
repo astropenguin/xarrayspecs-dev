@@ -1,0 +1,57 @@
+# CLAUDE.md
+
+This repository bundles independent repositories as Git submodules in `repos/` to develop them together.
+From top to bottom, they are `xarrayspecs`, `typespecs`, and `readonlydict`: each one may only depend on the ones below it.
+Each repository keeps its own issues, branches, `uv.lock`, CI, and releases.
+Read and follow the `CLAUDE.md` of a repository, if any, before working in it.
+
+## Environments
+
+| | Development | Released |
+|---|---|---|
+| Dependencies in `repos/` | local versions | versions on PyPI (same as CI) |
+| Create or update | `uv sync --all-packages` in `workspace/` | `uv sync --frozen` in the repository |
+| Run a command | `uv run --project ../../workspace <command>` in the repository | `uv run --frozen <command>` in the repository |
+
+- The development environment uses the branches currently checked out in `repos/`.
+- Update it after switching branches or changing a `pyproject.toml`.
+- Do not set `UV_PROJECT_ENVIRONMENT`, because the environments would overwrite each other.
+
+## Changing a repository
+
+1. Create an issue in the requested repository. Switch the repository to its latest `main` (`git switch main && git pull`), because a submodule may not be on any branch, and create a topic branch from it.
+2. If the change needs changes in lower repositories, create an issue and a topic branch in each of them, and link the issues. Do not work around a missing feature of a lower repository in an upper one.
+3. Implement the changes from the lowest repository to the highest. If an upper repository needs the new version of a lower one, update the version of the lower one and the lower bound in the upper one.
+4. In the development environment, run the tests and type checks of every changed repository and every repository that depends on it. Find the latter by `uv tree --invert --package <name>` in `workspace/`. The commands to run are in `.github/workflows` of each repository.
+5. If a check fails, fix it in the repository that causes it, and repeat step 4.
+
+- Lower repositories are also used on their own. Keep their API general, and put what is specific to an upper repository in the upper one.
+- Test a change in the repository where it is made, not only through the repositories that depend on it.
+- Passing the checks here does not prove that a change is safe for other users. Report any change in the public API or behavior of a lower repository to the user before releasing it.
+
+## Releasing
+
+Start only after all checks of step 4 pass. Release one repository at a time, from the lowest to the highest:
+
+1. If a lower repository was released, set the lower bound in `pyproject.toml` to the released version, and run `uv lock --upgrade-package <name>`. If it fails because the version is not found, wait until it is available on PyPI. Do not avoid this by using a local path or a Git URL.
+2. Run the checks in the released environment.
+3. Push the branch and create a pull request.
+4. Merge it only after all checks pass and the user approves it.
+5. Release it only after the checks on the default branch pass and the user approves it.
+6. Confirm that the new version is available on PyPI, and go to the next repository.
+
+Approval for one repository does not apply to the others.
+
+## Updating this repository
+
+The submodules and `workspace/uv.lock` record a combination of the repositories and their dependencies that is known to work.
+
+- Commit them only when every repository is on the latest `main` and passes the tests in the development environment (mainly after releases). Commit both together, and name the versions in the message (e.g., `Update typespecs to v12.0.0`).
+- While working on topic branches, `git status` shows the submodules and maybe `workspace/uv.lock` as modified. This is expected. Do not commit them.
+- Do not run `git submodule update` on a repository with work in progress, because it leaves the current branch.
+
+## Adding a repository
+
+1. Run `git submodule add -b main <url> repos/<name>`, and add it to the order at the top of this file and to the table in `README.md`.
+2. If another repository depends on it, add it to `[tool.uv.sources]` in `workspace/pyproject.toml`.
+3. Run `./setup.sh`.
