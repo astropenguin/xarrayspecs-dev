@@ -1,0 +1,12 @@
+[submodule "repos/xarrayspecs"]
+	path = repos/xarrayspecs
+	url = https://github.com/astropenguin/xarrayspecs.git
+	branch = main
+[submodule "repos/typespecs"]
+	path = repos/typespecs
+	url = https://github.com/astropenguin/typespecs.git
+	branch = main
+[submodule "repos/readonlydict"]
+	path = repos/readonlydict
+	url = https://github.com/astropenguin/readonlydict.git
+	branch = main
