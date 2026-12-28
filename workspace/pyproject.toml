@@ -1,0 +1,7 @@
+[tool.uv.workspace]
+members = ["../repos/*"]
+
+# List every repository that another one depends on
+[tool.uv.sources]
+readonlydict = { workspace = true }
+typespecs = { workspace = true }
