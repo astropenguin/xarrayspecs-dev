@@ -42,6 +42,17 @@ Start only after all checks of step 4 pass. Release one repository at a time, fr
 
 Approval for one repository does not apply to the others.
 
+## Commits and pull requests
+
+These rules apply to this repository and to the repositories in `repos/` that do not have their own.
+
+- Start the subject of a commit with the GitHub issue number, followed by a short imperative summary in English: `#<issue number> <Summary>` (e.g., `#1 Add license and documents`).
+- Name a topic branch `astropenguin/issue<issue number>` (e.g., `astropenguin/issue1`).
+- Split unrelated changes into separate commits.
+- When Claude creates a commit, end the message with a `Co-Authored-By` trailer after a blank line, using the name of the model that made it (e.g., `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`).
+- Merge a pull request with a merge commit (no squash or rebase) only after all checks pass and the user approves it.
+- Change the merge commit subject from the GitHub default to `#<PR number> Merge pull request from <owner>/<branch>` (e.g., `#2 Merge pull request from astropenguin/astropenguin/issue1`), and use the pull request title as the body.
+
 ## Updating this repository
 
 The submodules and `workspace/uv.lock` record a combination of the repositories and their dependencies that is known to work.
