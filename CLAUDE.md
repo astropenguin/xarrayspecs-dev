@@ -43,10 +43,13 @@ Start only after all checks of step 4 pass. Release one repository at a time, fr
 
 Approval for one repository does not apply to the others, unless the user approves them together.
 
-## Commits and pull requests
+## Issues, commits, and pull requests
 
 These rules apply to this repository and to the repositories in `repos/` that do not have their own.
 
+- Add the labels that fit an issue (`bug`, `docs`, `env`, or `feature`, and also `release` if the repository has it and the package version is updated).
+- Set the milestone of an issue to the next major version (e.g., `v13` if the current version is `v12.1.1`). Create the milestone if it does not exist. This repository has no version, so it does not use milestones.
+- If a pull request closes an issue, give it the same labels and milestone as the issue.
 - Start the subject of a commit with the GitHub issue number, followed by a short imperative summary in English: `#<issue number> <Summary>` (e.g., `#1 Add license and documents`).
 - Name a topic branch `astropenguin/issue<issue number>` (e.g., `astropenguin/issue1`).
 - Split unrelated changes into separate commits.
