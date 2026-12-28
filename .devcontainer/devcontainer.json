@@ -1,0 +1,36 @@
+{
+    "name": "${localWorkspaceFolderBasename}",
+    "image": "ghcr.io/astral-sh/uv:python3.12-trixie",
+    "features": {
+        "ghcr.io/devcontainers/features/node:1": {},
+        "ghcr.io/anthropics/devcontainer-features/claude-code:1": {},
+        "ghcr.io/devcontainers/features/github-cli:1": {}
+    },
+    "runArgs": [
+        "--name=${localWorkspaceFolderBasename}"
+    ],
+    "mounts": [
+        "source=claude-${localWorkspaceFolderBasename},target=/root/.claude,type=volume",
+        "source=gh-${localWorkspaceFolderBasename},target=/root/.config/gh,type=volume"
+    ],
+    "containerEnv": {
+        "CLAUDE_CONFIG_DIR": "/root/.claude",
+        "UV_LINK_MODE": "copy"
+    },
+    "postCreateCommand": "./setup.sh",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "astral-sh.ty",
+                "charliermarsh.ruff",
+                "ms-python.black-formatter",
+                "ms-python.python",
+                "tombi-toml.tombi"
+            ],
+            "settings": {
+                "git.repositoryScanMaxDepth": 2,
+                "python.defaultInterpreterPath": "${containerWorkspaceFolder}/workspace/.venv/bin/python"
+            }
+        }
+    }
+}
