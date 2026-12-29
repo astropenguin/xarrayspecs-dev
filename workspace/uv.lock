@@ -1814,7 +1814,7 @@ wheels = [
 
 [[package]]
 name = "typespecs"
-version = "12.1.0"
+version = "12.1.1"
 source = { editable = "../repos/typespecs" }
 dependencies = [
     { name = "pandas" },
@@ -1987,7 +1987,7 @@ wheels = [
 
 [[package]]
 name = "xarrayspecs"
-version = "0.11.1"
+version = "0.11.2"
 source = { editable = "../repos/xarrayspecs" }
 dependencies = [
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
