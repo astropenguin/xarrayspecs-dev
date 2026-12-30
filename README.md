@@ -54,6 +54,11 @@ uv sync --all-packages
 
 See [CLAUDE.md](CLAUDE.md) for how to make and release changes across the repositories.
 
+## Notes
+
+[notes/](notes) records the development of all repositories by day: what was done, and why it was decided.
+There is a file for each month in English (e.g., [notes/2026/12.md](notes/2026/12.md)) and Japanese (e.g., [notes/2026/12.ja.md](notes/2026/12.ja.md)).
+
 ## Where to open issues
 
 - Changes in a single package: the repository of the package
