@@ -64,6 +64,27 @@ The submodules and `workspace/uv.lock` record a combination of the repositories 
 - Commit them only when every repository is on the latest `main` and passes the tests in the development environment (mainly after releases). Commit both together, and name the versions in the message (e.g., `Update typespecs to v12.0.0`).
 - While working on topic branches, `git status` shows the submodules and maybe `workspace/uv.lock` as modified. This is expected. Do not commit them.
 - Do not run `git submodule update` on a repository with work in progress, because it leaves the current branch.
+- Include the notes that are not committed yet in the same pull request (see below).
+
+## Notes
+
+`notes/<year>/<month>.md` (English, default) and `notes/<year>/<month>.ja.md` (Japanese) record the development of all repositories by day (e.g., `notes/2026/12.md`).
+
+### Writing
+
+- Add or update the section of the day (`## YYYY-MM-DD`, in Japan Standard Time) at the end of a series of work or of the day, without committing it. Skip days without work.
+- Write a one-sentence summary, "Progress", "Decisions", and "Remaining". Omit empty ones.
+- Focus on the reasons for decisions and the alternatives not adopted. Leave the details to the links to issues and pull requests. Write full URLs, because GitHub does not link numbers (e.g., `#1`) in files.
+- Rewrite the section of the current day to reflect the latest state, but keep the text edited by the user. Do not change the sections of past days except for factual errors: write later changes in the section of the day when they are made.
+- Keep "Remaining" of the latest day as the list of all current tasks: carry over unsolved ones, and move solved ones to "Progress".
+- Keep the two languages the same in content.
+- This repository is public. Do not include quotes from conversations or private information (e.g., email addresses, tokens, and permissions).
+
+### Committing
+
+- Commit notes in the pull request that updates the submodules, separately from other changes. If there is no such update when a series of work ends, create an issue and a pull request only for notes.
+- Refer to the issue, not the pull request, for the update that includes the notes themselves, because the number of the pull request is not known yet.
+- The user confirms the content of the notes before the pull request is merged.
 
 ## Adding a repository
 
