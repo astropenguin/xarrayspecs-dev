@@ -1814,7 +1814,7 @@ wheels = [
 
 [[package]]
 name = "typespecs"
-version = "12.1.1"
+version = "13.0.0"
 source = { editable = "../repos/typespecs" }
 dependencies = [
     { name = "pandas" },
@@ -1827,6 +1827,7 @@ dev = [
     { name = "ipython", marker = "python_full_version >= '3.11.5'" },
     { name = "myst-parser", marker = "python_full_version >= '3.11.5'" },
     { name = "pandas-stubs", marker = "python_full_version >= '3.11.5'" },
+    { name = "pydantic", marker = "python_full_version >= '3.11.5'" },
     { name = "pydata-sphinx-theme", marker = "python_full_version >= '3.11.5'" },
     { name = "pyright", marker = "python_full_version >= '3.11.5'" },
     { name = "pytest", marker = "python_full_version >= '3.11.5'" },
@@ -1852,6 +1853,7 @@ dev = [
     { name = "ipython", marker = "python_full_version >= '3.11.5'", specifier = ">=9" },
     { name = "myst-parser", marker = "python_full_version >= '3.11.5'", specifier = ">=4" },
     { name = "pandas-stubs", marker = "python_full_version >= '3.11.5'", specifier = ">=2" },
+    { name = "pydantic", marker = "python_full_version >= '3.11.5'", specifier = ">=2" },
     { name = "pydata-sphinx-theme", marker = "python_full_version >= '3.11.5'", specifier = ">=0.19" },
     { name = "pyright", marker = "python_full_version >= '3.11.5'", specifier = ">=1" },
     { name = "pytest", marker = "python_full_version >= '3.11.5'", specifier = ">=9" },
@@ -1987,7 +1989,7 @@ wheels = [
 
 [[package]]
 name = "xarrayspecs"
-version = "0.11.2"
+version = "0.12.0"
 source = { editable = "../repos/xarrayspecs" }
 dependencies = [
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
