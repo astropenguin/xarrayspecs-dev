@@ -68,7 +68,7 @@ The submodules and `workspace/uv.lock` record a combination of the repositories 
 
 ## Notes
 
-`Notes/<year>/<month>.md` (English, default) and `Notes/<year>/<month>.ja.md` (Japanese) record the development of all repositories by day (e.g., `Notes/2026/12.md`).
+`notes/<year>/<month>.md` (English, default) and `notes/<year>/<month>.ja.md` (Japanese) record the development of all repositories by day (e.g., `notes/2026/12.md`).
 
 ### Writing
 
